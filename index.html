@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valary Nails Studio</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+  url('https://images.unsplash.com/photo-1604654894610-df63bc536371');
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+header h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4em;
+  color: #ff66a3;
+}
+
+header p {
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+button {
+  background: linear-gradient(45deg, #ff66a3, #ff99cc);
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #ff66a3;
+}
+
+/* SECTION */
+section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* GLASS CARD */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+/* SERVICES */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* BOOKING FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+
+footer {
+  background: black;
+  padding: 20px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>Valary Nails Studio</h1>
+    <p>Luxury Nails • Perfect Finish • Elegant Style</p>
+    <a href="#booking"><button>Book Appointment</button></a>
+  </div>
+</header>
+
+<nav>
+  <a href="#services">Services</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#booking">Booking</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="glass card">
+      <h3>Acrylic Nails</h3>
+      <p>KSh 1500</p>
+    </div>
+    <div class="glass card">
+      <h3>Gel Polish</h3>
+      <p>KSh 1000</p>
+    </div>
+    <div class="glass card">
+      <h3>Nail Art</h3>
+      <p>KSh 500</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Our Work</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371">
+    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc">
+    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad">
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Book Appointment</h2>
+  <div class="glass">
+    <form onsubmit="sendWhatsApp(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="date" id="date" required>
+      <textarea id="service" placeholder="Service (e.g Acrylic Nails)" required></textarea>
+      <button type="submit">Submit Booking</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p> Nairobi, Kenya</p>
+  <p> 0110408304</p>
+</section>
+
+<footer>
+  <p>© 2026 Valary Nails Studio</p>
+</footer>
+
+<a href="https://wa.me/254110408304" class="whatsapp"></a>
+
+<script>
+function sendWhatsApp(e){
+  e.preventDefault();
+  let name = document.getElementById("name").value;
+  let date = document.getElementById("date").value;
+  let service = document.getElementById("service").value;
+
+  let message = `Hello, my name is ${name}. I want to book ${service} on ${date}`;
+  let url = "https://wa.me/254110408304?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
